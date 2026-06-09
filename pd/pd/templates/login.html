@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · PhishingScan{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="auth-landing">
+    <div class="auth-landing-bg" aria-hidden="true">
+        <span class="decor-circle decor-c1"></span>
+        <span class="decor-circle decor-c2"></span>
+        <span class="decor-circle decor-c3"></span>
+        <span class="decor-line decor-l1"></span>
+        <span class="decor-line decor-l2"></span>
+        <span class="decor-dot decor-d1"></span>
+        <span class="decor-dot decor-d2"></span>
+    </div>
+
+    <div class="auth-landing-inner">
+        <div class="auth-card">
+            <div class="auth-card-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 12 4.6-1.85 8-6.75 8-12V6l-8-4z" fill="#0d7ea8"/>
+                </svg>
+            </div>
+            <p class="auth-eyebrow">Welcome back</p>
+            <h1 class="auth-title">Log in to PhishingScan</h1>
+            <span class="auth-title-line" aria-hidden="true"></span>
+            <p class="auth-subtitle">Enter your credentials to access the URL scanner and dashboard.</p>
+
+            <form action="{{ url_for('login') }}" method="post" class="auth-form">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        value="{{ username or '' }}"
+                        placeholder="Your username"
+                        autocomplete="username"
+                        spellcheck="false"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-auth-submit">Log in</button>
+            </form>
+
+            <p class="auth-footer">
+                No account yet?
+                <a href="{{ url_for('signup') }}">Create account</a>
+            </p>
+            <p class="auth-footer auth-footer-muted">
+                <a href="{{ url_for('home') }}">← Back to home</a>
+            </p>
+        </div>
+    </div>
+</main>
+{% endblock %}

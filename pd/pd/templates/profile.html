@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}PhishingScan · Profile{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="site-page">
+    <div class="app-hero-band">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Profile</span>
+        </nav>
+        <section class="hero profile-header">
+            <p class="eyebrow">ACCOUNT SETTINGS</p>
+            <h1>Your <span class="hl">Profile</span></h1>
+            <p class="lead">
+                Manage your account settings and preferences.
+            </p>
+        </section>
+    </div>
+
+    <div class="site-page-content container">
+    <section class="profile-content">
+        <div class="profile-card">
+            <div class="profile-card-header">
+                <div class="profile-avatar">
+                    <span class="profile-avatar-text">{{ username[0]|upper if username else 'U' }}</span>
+                </div>
+                <div class="profile-info">
+                    <h2>{{ username }}</h2>
+                    <p class="profile-email">Member since {{ user_created_at if user_created_at else 'Recently' }}</p>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <span class="profile-stat-value">{{ user_stats.total_scans if user_stats else 0 }}</span>
+                    <span class="profile-stat-label">Total Scans</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value">{{ user_stats.phishing_detected if user_stats else 0 }}</span>
+                    <span class="profile-stat-label">Phishing Detected</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value">{{ user_stats.legitimate if user_stats else 0 }}</span>
+                    <span class="profile-stat-label">Legitimate</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-sections">
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Account Information</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Username</span>
+                        <span class="info-value">{{ username }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Account Status</span>
+                        <span class="info-value status-active">Active</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Member Since</span>
+                        <span class="info-value">{{ user_created_at if user_created_at else 'Recently' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Quick Links</h2>
+                </div>
+                <div class="quick-links">
+                    <a href="{{ url_for('dashboard') }}" class="quick-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('reports') }}" class="quick-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <span>Scan History</span>
+                    </a>
+                    <a href="{{ url_for('scan') }}" class="quick-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <span>Scan URL</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Security</h2>
+                </div>
+                <div class="security-info">
+                    <div class="security-item">
+                        <div class="security-icon security-icon-success">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div class="security-text">
+                            <h3>Password Protected</h3>
+                            <p>Your account is secured with a password.</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon security-icon-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                        </div>
+                        <div class="security-text">
+                            <h3>Session Active</h3>
+                            <p>You are currently logged in to your account.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+</main>
+{% endblock %}

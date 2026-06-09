@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}PhishingScan · AI-Powered Phishing Protection{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="landing-full">
+    <div class="landing-hero-wrap">
+        <div class="landing-bg-decor" aria-hidden="true">
+            <span class="decor-circle decor-c1"></span>
+            <span class="decor-circle decor-c2"></span>
+            <span class="decor-circle decor-c3"></span>
+            <span class="decor-line decor-l1"></span>
+            <span class="decor-line decor-l2"></span>
+            <span class="decor-gear decor-g1">⚙</span>
+            <span class="decor-gear decor-g2">⚙</span>
+            <span class="decor-dot decor-d1"></span>
+            <span class="decor-dot decor-d2"></span>
+            <span class="decor-dot decor-d3"></span>
+        </div>
+
+        <div class="landing-hero-inner">
+            <div class="landing-hero-copy">
+                <h1 class="landing-headline">Phishing<br>protection</h1>
+                <span class="landing-headline-accent" aria-hidden="true"></span>
+                <p class="landing-desc">
+                    PhishingScan uses machine learning to check suspicious links before you click.
+                    Paste any URL and get an instant verdict — no page loads, no data sold,
+                    just clear protection for students, teams, and families online.
+                </p>
+                <div class="landing-hero-btns">
+                    <a href="#about" class="btn-hero btn-hero-light">Learn more</a>
+                    {% if username %}
+                    <a href="{{ url_for('scan') }}" class="btn-hero btn-hero-gradient">Try scanner</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn-hero btn-hero-gradient">Get started</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="landing-hero-art" aria-hidden="true">
+                <svg class="hero-illustration" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="210" cy="340" rx="140" ry="18" fill="rgba(0,0,0,0.12)"/>
+                    <g class="float-icon float-1">
+                        <rect x="48" y="72" width="56" height="56" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                        <path d="M68 98v-8a8 8 0 0116 0v8" stroke="#7ee8fc" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="64" y="98" width="24" height="18" rx="3" stroke="#7ee8fc" stroke-width="2.5"/>
+                    </g>
+                    <g class="float-icon float-2">
+                        <circle cx="340" cy="100" r="32" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                        <path d="M328 100l8 8 16-16" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g class="float-icon float-3">
+                        <rect x="300" y="200" width="72" height="40" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                        <circle cx="318" cy="220" r="4" fill="#94a3b8"/><circle cx="332" cy="220" r="4" fill="#94a3b8"/>
+                        <circle cx="346" cy="220" r="4" fill="#94a3b8"/><circle cx="360" cy="220" r="4" fill="#94a3b8"/>
+                    </g>
+                    <g class="phone-group">
+                        <rect x="130" y="60" width="160" height="280" rx="24" fill="url(#phoneGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+                        <rect x="148" y="88" width="124" height="180" rx="8" fill="#0c2d4a"/>
+                        <rect x="168" y="108" width="84" height="12" rx="4" fill="rgba(126,232,252,0.5)"/>
+                        <rect x="168" y="132" width="64" height="8" rx="3" fill="rgba(255,255,255,0.2)"/>
+                        <rect x="168" y="148" width="72" height="8" rx="3" fill="rgba(255,255,255,0.15)"/>
+                        <circle cx="210" cy="220" r="36" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4"/>
+                        <path d="M198 220c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
+                        <ellipse cx="210" cy="228" rx="14" ry="10" stroke="#6ee7b7" stroke-width="2.5"/>
+                        <path d="M210 88v-12" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <g class="float-icon float-4">
+                        <path d="M72 220h20l-6 24 16-32h-18l8-20z" fill="#fbbf24" opacity="0.9"/>
+                    </g>
+                    <defs>
+                        <linearGradient id="phoneGrad" x1="130" y1="60" x2="290" y2="340" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1e5f8a"/>
+                            <stop offset="1" stop-color="#0e3d5c"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="landing-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e6f4fa" d="M0,48 C240,88 480,8 720,48 C960,88 1200,8 1440,48 L1440,100 L0,100 Z"/>
+            <path fill="#f0f9fc" fill-opacity="0.9" d="M0,64 C360,24 720,84 1080,44 C1260,24 1380,54 1440,64 L1440,100 L0,100 Z"/>
+        </svg>
+    </div>
+
+    <section class="landing-panels" id="features">
+        <div class="landing-panels-head">
+            <p class="section-eyebrow">WHY PHISHINGSCAN</p>
+            <h2 class="landing-panels-title">Security that fits <span class="hl">how you browse</span></h2>
+        </div>
+        <div class="landing-panels-inner">
+            <article class="panel-card">
+                <div class="panel-card-icon panel-card-icon-blue" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <h3>Smart URL analysis</h3>
+                <p>
+                    Our model reads 25+ signals from every link — suspicious words,
+                    odd domains, IP addresses, and structure — without ever opening the page.
+                </p>
+            </article>
+            <article class="panel-card">
+                <div class="panel-card-icon panel-card-icon-green" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Instant ML verdict</h3>
+                <p>
+                    A Random Forest of 200 decision trees classifies each URL in under a second
+                    and shows confidence plus phishing probability.
+                </p>
+            </article>
+            <article class="panel-card">
+                <div class="panel-card-icon panel-card-icon-teal" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <h3>Your private history</h3>
+                <p>
+                    Scans stay in your account. Review trends on the dashboard, browse history,
+                    and export PDF reports whenever you need them.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="landing-about-block" id="about">
+        <div class="landing-about-grid">
+            <div class="landing-about-text">
+                <h2>What is PhishingScan?</h2>
+                <p>
+                    PhishingScan is a free web tool built to help you spot dangerous links before you click.
+                    Phishing attacks often start with a URL that looks real — in email, texts, or social media.
+                </p>
+                <p>
+                    We analyze the link as text only (never visit it), run it through machine learning,
+                    and return a clear <strong>phishing</strong> or <strong>legitimate</strong> result with full transparency.
+                </p>
+                <div class="landing-about-links">
+                    <a href="{{ url_for('faq') }}">FAQ</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                    {% if username %}
+                    <a href="{{ url_for('scan') }}">Open scanner →</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}">Create free account →</a>
+                    {% endif %}
+                </div>
+            </div>
+            <ol class="landing-steps-mini">
+                <li><span>1</span> Sign up free</li>
+                <li><span>2</span> Paste a suspicious URL</li>
+                <li><span>3</span> Read the verdict instantly</li>
+            </ol>
+        </div>
+    </section>
+</main>
+{% endblock %}

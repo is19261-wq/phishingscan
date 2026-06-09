@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PhishScan{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="{% block body_class %}page-site{% endblock %}">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header header-landing">
+        <div class="brand-section">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-logo-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 12 4.6-1.85 8-6.75 8-12V6l-8-4z" fill="currentColor" opacity="0.9"/></svg>
+                </span>
+                <span class="brand-text">PHISHING<span class="brand-accent">SCAN</span></span>
+            </a>
+        </div>
+
+        <nav class="top-nav" aria-label="Main navigation">
+            <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+
+            {% if username %}
+            <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('scan') }}" class="nav-link {% if request.endpoint == 'scan' %}active{% endif %}">Scan</a>
+            <a href="{{ url_for('reports') }}" class="nav-link {% if request.endpoint == 'reports' %}active{% endif %}">History</a>
+            <a href="{{ url_for('faq') }}" class="nav-link {% if request.endpoint == 'faq' %}active{% endif %}">FAQ</a>
+            <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+            <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">Profile</a>
+            <span class="nav-divider"></span>
+            <span class="nav-user">
+                <span class="nav-user-icon">◉</span>{{ username }}
+            </span>
+            <form action="{{ url_for('logout') }}" method="post" class="logout-form">
+                <button type="submit" class="btn-logout btn-logout-landing">Log out</button>
+            </form>
+            {% else %}
+            <a href="{{ url_for('home') }}#about" class="nav-link">About</a>
+            <a href="{{ url_for('faq') }}" class="nav-link {% if request.endpoint == 'faq' %}active{% endif %}">FAQ</a>
+            <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+            <span class="nav-divider"></span>
+            <a href="{{ url_for('login') }}" class="nav-link">Log in</a>
+            <a href="{{ url_for('signup') }}" class="nav-link nav-link-signup">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-stack">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+                <span class="flash-icon">
+                    {% if category == 'error' %}!{% elif category == 'success' %}✓{% else %}i{% endif %}
+                </span>
+                <span>{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand-block">
+                <a href="{{ url_for('home') }}" class="footer-brand">PHISH<span class="brand-accent">SCAN</span></a>
+                <p class="footer-tagline">AI-powered phishing URL detection for safer browsing.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    {% if username %}
+                    <li><a href="{{ url_for('scan') }}">URL Scanner</a></li>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('reports') }}">Scan History</a></li>
+                    {% else %}
+                    <li><a href="{{ url_for('signup') }}">Get started</a></li>
+                    <li><a href="{{ url_for('login') }}">Log in</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('home') }}#features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    {% if username %}
+                    <li><a href="{{ url_for('profile') }}">Profile</a></li>
+                    <li>
+                        <form action="{{ url_for('logout') }}" method="post" class="footer-logout-form">
+                            <button type="submit">Log out</button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li><a href="{{ url_for('login') }}">Log in</a></li>
+                    <li><a href="{{ url_for('signup') }}">Create account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>PHISHINGSCAN · ML Demo</span>
+            <span class="footer-meta">v1.0 · Random Forest · Flask</span>
+        </div>
+    </footer>
+
+    <a href="https://chat.openai.com" class="chat-ai-fab" target="_blank" rel="noopener noreferrer" title="Chat with AI" aria-label="Chat with AI">
+        <img src="{{ url_for('static', filename='images/cute-bot.webp') }}" alt="" class="chat-ai-fab-icon" width="36" height="36">
+        <span class="chat-ai-fab-label">Chat with AI</span>
+    </a>
+</body>
+</html>

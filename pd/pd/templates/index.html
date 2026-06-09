@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}PhishingScan · Scan a URL{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="site-page">
+    <div class="app-hero-band">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Scan</span>
+        </nav>
+        <section class="hero">
+        <p class="eyebrow">AI-POWERED</p>
+        <h1>Cybersecurity<br><span class="hl">Protection</span></h1>
+        <p class="lead">
+            Detect phishing links, scam emails, and malicious documents
+            using advanced AI technology.
+        </p>
+
+        <div class="hero-trust">
+            <div class="trust-item"><span class="trust-num">25+</span><span class="trust-label">Features Analyzed</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><span class="trust-num">200</span><span class="trust-label">Decision Trees</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><span class="trust-num">&lt;1s</span><span class="trust-label">Scan Time</span></div>
+        </div>
+    </section>
+    </div>
+
+    <div class="site-page-content container">
+    <section class="scanner-card">
+        <form action="{{ url_for('predict') }}" method="post" class="scanner-form" id="scanner-form">
+            <label for="url-input" class="form-label">URL TO ANALYZE</label>
+            <div class="input-row">
+                <span class="input-prefix">›</span>
+                <input
+                    type="text"
+                    id="url-input"
+                    name="url"
+                    placeholder="https://example.com/login"
+                    value="{{ submitted_url or '' }}"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                >
+                <button type="submit" class="btn-scan">
+                    <span>SCAN</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+
+        {% if error %}
+        <div class="alert alert-error">
+            <span class="alert-icon">!</span>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        {% if result %}
+        <div class="result {{ 'result-danger' if result.is_phishing else 'result-safe' }}">
+            <div class="result-header">
+                <div class="result-verdict">
+                    <span class="verdict-icon">
+                        {% if result.is_phishing %}⚠{% else %}✓{% endif %}
+                    </span>
+                    <div>
+                        <div class="verdict-label">VERDICT</div>
+                        <div class="verdict-text">
+                            {% if result.is_phishing %}
+                                Likely Phishing
+                            {% else %}
+                                Likely Legitimate
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="result-confidence">
+                    <div class="confidence-label">CONFIDENCE</div>
+                    <div class="confidence-value">
+                        {{ '%.1f' | format(result.confidence * 100) }}%
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-url">
+                <div class="result-url-label">ANALYZED URL</div>
+                <div class="result-url-value">{{ result.url }}</div>
+            </div>
+
+            <div class="probability-bar">
+                <div class="probability-bar-track">
+                    <div
+                        class="probability-bar-fill"
+                        style="width: {{ result.phishing_probability * 100 }}%"
+                    ></div>
+                </div>
+                <div class="probability-bar-labels">
+                    <span>Phishing probability</span>
+                    <span class="prob-value">
+                        {{ '%.2f' | format(result.phishing_probability * 100) }}%
+                    </span>
+                </div>
+            </div>
+
+            <details class="features-block">
+                <summary>View extracted features ({{ result.features | length }})</summary>
+                <div class="features-grid">
+                    {% for key, value in result.features.items() %}
+                    <div class="feature-cell">
+                        <span class="feature-key">{{ key }}</span>
+                        <span class="feature-value">{{ value }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </details>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="about-section">
+        <p class="section-eyebrow">ABOUT PHISHINGSCAN</p>
+        <h2 class="section-title">Built for everyday <span class="hl-red">internet safety</span></h2>
+
+        <div class="about-content">
+            <p class="about-lead">
+                PhishingScan is a free web tool that uses machine learning to help
+                everyday users tell the difference between safe websites and
+                dangerous ones &mdash; before a single click is made.
+            </p>
+
+            <p class="about-body">
+                Phishing is one of the most common ways people lose money,
+                accounts, and personal information online. The trick almost
+                always starts with a link &mdash; in an email, a text message,
+                or a social media post &mdash; that looks legitimate but leads
+                somewhere it shouldn&rsquo;t. PhishingScan reads that link the way
+                a trained security analyst would: it studies its structure,
+                its words, the domain it points to, and dozens of other small
+                signals that humans usually miss.
+            </p>
+
+            <p class="about-body">
+                Behind the scenes, a Random Forest classifier trained on
+                thousands of real phishing and legitimate URLs decides whether
+                a link looks suspicious, and tells you how confident it is.
+                Nothing leaves your device unnecessarily, no third-party
+                services are called, and the URL is never visited &mdash; only
+                analyzed as text. The result comes back in less than a second.
+            </p>
+
+            <p class="about-body">
+                Whether you&rsquo;re a student trying to spot a fake login
+                page, an employee verifying a suspicious email, or a parent
+                checking what landed in your child&rsquo;s inbox, PhishingScan
+                gives you a fast, transparent second opinion. It&rsquo;s not a
+                replacement for good security habits &mdash; it&rsquo;s an
+                extra pair of eyes whenever you need one.
+            </p>
+        </div>
+    </section>
+    </div>
+</main>
+{% endblock %}

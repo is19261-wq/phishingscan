@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="none" width="100%" height="100%">
+  <defs>
+    <style>
+      .node { fill: #666; opacity: 0.8; }
+      .line { stroke: #888; stroke-width: 1.2; opacity: 0.5; }
+      .group1 { animation: drift1 12s ease-in-out infinite; transform-origin: 200px 200px; }
+      .group2 { animation: drift2 15s ease-in-out infinite; transform-origin: 700px 350px; }
+      .group3 { animation: drift3 14s ease-in-out infinite; transform-origin: 1100px 600px; }
+      .group4 { animation: drift1 16s ease-in-out infinite; transform-origin: 350px 700px; }
+      @keyframes drift1 {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(25px, -30px); }
+        50% { transform: translate(-20px, 25px); }
+        75% { transform: translate(30px, -15px); }
+      }
+      @keyframes drift2 {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(-30px, 20px); }
+        50% { transform: translate(20px, -25px); }
+        75% { transform: translate(-25px, 30px); }
+      }
+      @keyframes drift3 {
+        0%, 100% { transform: translate(0, 0); }
+        25% { transform: translate(20px, 30px); }
+        50% { transform: translate(-30px, -20px); }
+        75% { transform: translate(25px, -30px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Group 1 -->
+  <g class="group1">
+    <line class="line" x1="50" y1="80" x2="150" y2="120"/>
+    <line class="line" x1="150" y1="120" x2="250" y2="70"/>
+    <line class="line" x1="50" y1="80" x2="100" y2="200"/>
+    <line class="line" x1="100" y1="200" x2="200" y2="150"/>
+    <line class="line" x1="150" y1="120" x2="200" y2="150"/>
+    <circle class="node" cx="50" cy="80" r="4"/>
+    <circle class="node" cx="150" cy="120" r="4"/>
+    <circle class="node" cx="250" cy="70" r="4"/>
+    <circle class="node" cx="100" cy="200" r="4"/>
+    <circle class="node" cx="200" cy="150" r="4"/>
+  </g>
+
+  <!-- Group 2 -->
+  <g class="group2">
+    <line class="line" x1="600" y1="200" x2="750" y2="150"/>
+    <line class="line" x1="750" y1="150" x2="850" y2="250"/>
+    <line class="line" x1="600" y1="200" x2="650" y2="320"/>
+    <line class="line" x1="650" y1="320" x2="800" y2="280"/>
+    <line class="line" x1="750" y1="150" x2="800" y2="280"/>
+    <line class="line" x1="600" y1="200" x2="850" y2="250"/>
+    <circle class="node" cx="600" cy="200" r="4"/>
+    <circle class="node" cx="750" cy="150" r="4"/>
+    <circle class="node" cx="850" cy="250" r="4"/>
+    <circle class="node" cx="650" cy="320" r="4"/>
+    <circle class="node" cx="800" cy="280" r="4"/>
+  </g>
+
+  <!-- Group 3 -->
+  <g class="group3">
+    <line class="line" x1="1000" y1="500" x2="1150" y2="450"/>
+    <line class="line" x1="1150" y1="450" x2="1300" y2="550"/>
+    <line class="line" x1="1000" y1="500" x2="1050" y2="620"/>
+    <line class="line" x1="1050" y1="620" x2="1180" y2="580"/>
+    <line class="line" x1="1150" y1="450" x2="1180" y2="580"/>
+    <circle class="node" cx="1000" cy="500" r="4"/>
+    <circle class="node" cx="1150" cy="450" r="4"/>
+    <circle class="node" cx="1300" cy="550" r="4"/>
+    <circle class="node" cx="1050" cy="620" r="4"/>
+    <circle class="node" cx="1180" cy="580" r="4"/>
+  </g>
+
+  <!-- Group 4 -->
+  <g class="group4">
+    <line class="line" x1="200" y1="650" x2="350" y2="600"/>
+    <line class="line" x1="350" y1="600" x2="450" y2="700"/>
+    <line class="line" x1="200" y1="650" x2="280" y2="770"/>
+    <line class="line" x1="280" y1="770" x2="400" y2="720"/>
+    <line class="line" x1="350" y1="600" x2="400" y2="720"/>
+    <circle class="node" cx="200" cy="650" r="4"/>
+    <circle class="node" cx="350" cy="600" r="4"/>
+    <circle class="node" cx="450" cy="700" r="4"/>
+    <circle class="node" cx="280" cy="770" r="4"/>
+    <circle class="node" cx="400" cy="720" r="4"/>
+  </g>
+</svg>

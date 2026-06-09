@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ · PhishingScan{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="site-page">
+    <div class="app-hero-band">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>FAQ</span>
+        </nav>
+        <section class="hero">
+            <p class="eyebrow">HELP CENTER</p>
+            <h1>Frequently Asked <span class="hl">Questions</span></h1>
+            <p class="lead">
+                Everything you might want to know about how PhishingScan works,
+                what it catches, and what its limits are.
+            </p>
+        </section>
+    </div>
+
+    <div class="site-page-content container">
+    <section class="faq-list">
+        <details class="faq-item" open>
+            <summary>
+                <span class="faq-q-num">Q1</span>
+                <span class="faq-q-text">How does PhishingScan decide if a URL is phishing?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    Each URL is broken down into 25+ numeric features &mdash;
+                    things like total length, count of dots and hyphens,
+                    presence of suspicious words like "login" or "verify",
+                    whether the host is an IP address, and whether the
+                    top-level domain is one frequently abused for phishing.
+                </p>
+                <p>
+                    Those features are then fed into a Random Forest
+                    classifier &mdash; an ensemble of 200 decision trees &mdash;
+                    that was trained on labelled examples of legitimate and
+                    phishing URLs. The trees vote, and the model returns
+                    both a verdict and a confidence score.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q2</span>
+                <span class="faq-q-text">How accurate is the model?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    On the small bundled training set, accuracy is very
+                    high (often 95%+ on held-out URLs). On real-world
+                    traffic it depends entirely on the size and quality of
+                    the dataset you train on. Swap in a larger labelled
+                    dataset (PhishTank, Kaggle, etc.) and retrain to get
+                    production-grade numbers.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q3</span>
+                <span class="faq-q-text">Does PhishingScan visit the URL I submit?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    No. The model analyzes only the URL string itself &mdash;
+                    its length, structure, and characters. It never makes a
+                    network request to the target host. That keeps you
+                    safe from accidental drive-by downloads, but it also
+                    means a malicious page hidden behind a clean-looking
+                    URL can slip past.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q4</span>
+                <span class="faq-q-text">What signals make a URL look like phishing?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>The strongest signals (in this model) are:</p>
+                <ul class="faq-bullets">
+                    <li>Missing HTTPS</li>
+                    <li>Words like "login", "verify", "secure", "account"</li>
+                    <li>Many hyphens or unusually long URLs</li>
+                    <li>Suspicious top-level domains (.tk, .ml, .xyz, .top)</li>
+                    <li>Hostnames that are raw IP addresses</li>
+                    <li>URL shorteners hiding the real destination</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q5</span>
+                <span class="faq-q-text">Is my account data private?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    Account data lives in a local SQLite database on
+                    whichever machine the server runs on. Passwords are
+                    salted and hashed using Werkzeug's PBKDF2 implementation
+                    before being stored &mdash; the plain password is never
+                    written to disk.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q6</span>
+                <span class="faq-q-text">Can I use PhishingScan as my only defense against phishing?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    No. This is an educational demo, not a complete
+                    security product. A serious deployment would combine
+                    URL classification with threat-intelligence feeds (Google
+                    Safe Browsing, VirusTotal), browser-side warnings, and
+                    end-user training. Treat PhishingScan's verdict as a useful
+                    additional signal, not as ground truth.
+                </p>
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>
+                <span class="faq-q-num">Q7</span>
+                <span class="faq-q-text">Where do I report a bug or get help?</span>
+                <span class="faq-chevron">+</span>
+            </summary>
+            <div class="faq-answer">
+                <p>
+                    Head over to the <a href="{{ url_for('contact') }}">Contact Us</a>
+                    page. You'll find an email address and a phone number
+                    there.
+                </p>
+            </div>
+        </details>
+    </section>
+    </div>
+</main>
+{% endblock %}

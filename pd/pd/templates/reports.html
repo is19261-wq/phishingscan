@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}PhishingScan · Reports{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="site-page">
+    <div class="app-hero-band">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>History</span>
+        </nav>
+        <section class="hero reports-header">
+            <p class="eyebrow">SCAN HISTORY</p>
+            <h1>Your <span class="hl">Reports</span></h1>
+            <p class="lead">
+                View all your previous URL scans and download a PDF report.
+            </p>
+        </section>
+    </div>
+
+    <div class="site-page-content container reports-page">
+    <section class="reports-summary">
+        <div class="summary-card">
+            <span class="summary-label">Total Scans</span>
+            <span class="summary-value">{{ history | length }}</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-label">Phishing</span>
+            <span class="summary-value summary-danger">{{ history | selectattr('is_phishing') | list | length }}</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-label">Legitimate</span>
+            <span class="summary-value summary-safe">{{ history | rejectattr('is_phishing') | list | length }}</span>
+        </div>
+    </section>
+
+    <section class="reports-list-section">
+        {% if history %}
+        {% for scan in history %}
+        <div class="scan-card {{ 'card-danger' if scan.is_phishing else 'card-safe' }}">
+            <div class="scan-card-header">
+                <div class="scan-card-result">
+                    <span class="scan-card-icon">
+                        {% if scan.is_phishing %}⚠{% else %}✓{% endif %}
+                    </span>
+                    <div>
+                        <div class="scan-card-label">RESULT</div>
+                        <div class="scan-card-text">
+                            {% if scan.is_phishing %}
+                                Likely Phishing
+                            {% else %}
+                                Likely Legitimate
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="scan-card-confidence">
+                    <div class="scan-card-confidence-label">CONFIDENCE</div>
+                    <div class="scan-card-confidence-value">
+                        {{ '%.1f' | format(scan.confidence * 100) }}%
+                    </div>
+                </div>
+            </div>
+
+            <div class="scan-card-url">
+                <div class="scan-card-url-label">ANALYZED URL</div>
+                <div class="scan-card-url-value">{{ scan.url }}</div>
+            </div>
+
+            <div class="scan-card-meta">
+                <div class="scan-card-meta-item">
+                    <span class="meta-label">Phishing Probability</span>
+                    <span class="meta-value">{{ '%.2f' | format(scan.phishing_probability * 100) }}%</span>
+                </div>
+                <div class="scan-card-meta-item">
+                    <span class="meta-label">Date</span>
+                    <span class="meta-value">{{ scan.scanned_at[:10] if scan.scanned_at else 'N/A' }}</span>
+                </div>
+            </div>
+
+            <div class="scan-card-actions">
+                <a href="{{ url_for('download_scan_pdf', scan_id=scan.id) }}" class="btn-download-single">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Download PDF</span>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">📋</span>
+            <h3>No scan history yet</h3>
+            <p>Start scanning URLs to build your report history.</p>
+            <a href="{{ url_for('scan') }}" class="btn-scan-empty">
+                <span>Scan a URL</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        {% endif %}
+    </section>
+    </div>
+</main>
+{% endblock %}

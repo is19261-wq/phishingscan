@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us · PhishingScan{% endblock %}
+{% block body_class %}page-site{% endblock %}
+
+{% block content %}
+<main class="site-page">
+    <div class="app-hero-band">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ url_for('home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Contact</span>
+        </nav>
+        <section class="hero">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h1>Contact <span class="hl">Us</span></h1>
+            <p class="lead">
+                Questions, bug reports, dataset suggestions, partnership
+                inquiries &mdash; we'd love to hear from you.
+            </p>
+        </section>
+    </div>
+
+    <div class="site-page-content container">
+    <section class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 7l9 6 9-6"/>
+                </svg>
+            </div>
+            <div class="contact-label">EMAIL</div>
+            <div class="contact-value">{{ contact_email }}</div>
+            <p class="contact-note">
+                For technical issues, feedback, and feature requests.
+                We try to respond within two business days.
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+            </div>
+            <div class="contact-label">PHONE</div>
+            <div class="contact-value">{{ contact_phone }}</div>
+            <p class="contact-note">
+                Available Sunday through Thursday, 9:00 AM to 5:00 PM
+                local time. Faster than email for urgent matters.
+            </p>
+        </div>
+    </section>
+
+    <section class="contact-extra">
+        <div class="contact-extra-card">
+            <h3>Before you reach out</h3>
+            <p>
+                Most common questions are answered in the
+                <a href="{{ url_for('faq') }}">FAQ page</a>. Skim it first &mdash;
+                you might find your answer in seconds.
+            </p>
+        </div>
+    </section>
+    </div>
+</main>
+{% endblock %}
